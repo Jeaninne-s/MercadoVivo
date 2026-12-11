@@ -1,0 +1,631 @@
+/* =========================================================
+   PALETA DE COLORES ESTRICTA:
+   - 60% Blanco Hueso: #FAF8F5 / #F3EFEA
+   - 30% Verde Claro Pastel: #CDE7CD / #A8D5BA
+   - 10% Amarillo Pastel: #FFF3B0 / #FCE38A
+========================================================= */
+:root {
+  --bg-bone: #FAF8F5;        /* 60% Fondo principal blanco hueso */
+  --surface-bone: #FFFFFF;   /* Tarjetas limpias */
+  --border-bone: #E5E0D8;
+  
+  --green-pastel: #CDE7CD;   /* 30% Verde claro pastel */
+  --green-mid: #8CC084;      /* Acento verde accesible */
+  --green-dark: #2D5A27;     /* Texto sobre verde (alto contraste) */
+  
+  --yellow-pastel: #FFF3B0;  /* 10% Amarillo pastel */
+  --yellow-accent: #F4D35E;  /* Botones de llamada a la acción */
+  --yellow-dark: #5C4900;    /* Texto sobre amarillo */
+
+  --text-main: #222622;
+  --text-muted: #525B52;
+  --font-size-base: 16px;
+  --radius: 14px;
+  --shadow: 0 4px 14px rgba(34, 38, 34, 0.07);
+}
+
+/* Modo Adulto Mayor: aumenta escala tipográfica y espaciado */
+body.senior-mode {
+  --font-size-base: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-bone);
+  color: var(--text-main);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   CABECERA (HEADER)
+========================================================= */
+.main-header {
+  background-color: var(--green-pastel);
+  border-bottom: 2px solid var(--green-mid);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.logo-text {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--green-dark);
+  letter-spacing: 0.5px;
+}
+
+.notif-pill {
+  background-color: var(--yellow-pastel);
+  color: var(--yellow-dark);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--yellow-accent);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--bg-bone);
+  color: var(--green-dark);
+  border: 2px solid var(--green-mid);
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s;
+}
+
+.icon-btn:hover {
+  background-color: var(--yellow-pastel);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   CONTENEDOR Y PESTAÑAS SUPERIORES
+========================================================= */
+.container {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 3rem;
+}
+
+.category-box {
+  display: flex;
+  gap: 0.6rem;
+  background-color: var(--surface-bone);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-bone);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  flex: 1;
+  min-width: 165px;
+  padding: 0.85rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-color: var(--bg-bone);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background-color: var(--green-pastel);
+}
+
+.tab-btn.active {
+  background-color: var(--green-pastel);
+  border-color: var(--green-dark);
+  color: var(--green-dark);
+}
+
+/* =========================================================
+   PANEL DE CONTENIDO DINÁMICO Y TARJETAS
+========================================================= */
+.content-panel {
+  background-color: var(--surface-bone);
+  border: 1px solid var(--border-bone);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--bg-bone);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.2rem;
+}
+
+.item-card {
+  background-color: var(--bg-bone);
+  border: 1px solid var(--border-bone);
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-open {
+  background-color: var(--green-pastel);
+  color: var(--green-dark);
+}
+
+.status-closed {
+  background-color: #EFECE6;
+  color: #6B665E;
+}
+
+.tag-yellow {
+  background-color: var(--yellow-pastel);
+  color: var(--yellow-dark);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* =========================================================
+   SECCIÓN IA, MAPA INTERACTIVO Y CHATBOT
+========================================================= */
+.ai-hub {
+  background-color: var(--surface-bone);
+  border: 2px solid var(--green-pastel);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.ai-greeting-banner {
+  background-color: var(--green-pastel);
+  padding: 1.2rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.ai-avatar {
+  font-size: 2.4rem;
+  background: var(--bg-bone);
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.ai-greeting-banner h2 {
+  font-size: 1.15rem;
+  color: var(--green-dark);
+}
+
+.ai-message {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .ai-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.map-card, .chatbot-card {
+  background-color: var(--bg-bone);
+  border: 1px solid var(--border-bone);
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.badge-live {
+  color: var(--green-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.helper-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+/* Mapa interactivo */
+.interactive-map {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.map-bg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background-color: var(--green-dark);
+  color: #fff;
+  border: 3px solid var(--yellow-pastel);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: transform 0.15s;
+}
+
+.map-pin.closed {
+  background-color: #7A7A7A;
+  border-color: #E0E0E0;
+}
+
+.map-pin:hover, .map-pin.selected {
+  transform: translate(-50%, -50%) scale(1.12);
+  background-color: var(--yellow-accent);
+  color: var(--yellow-dark);
+  border-color: var(--green-dark);
+  z-index: 5;
+}
+
+.map-detail-box {
+  background-color: var(--surface-bone);
+  border: 1px solid var(--green-mid);
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-size: 0.92rem;
+}
+
+/* Chatbot */
+.chat-window {
+  background-color: var(--surface-bone);
+  border: 1px solid var(--border-bone);
+  border-radius: 10px;
+  height: 210px;
+  overflow-y: auto;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+}
+
+.chat-msg.bot {
+  background-color: var(--green-pastel);
+  color: var(--green-dark);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.chat-msg.user {
+  background-color: var(--yellow-pastel);
+  color: var(--yellow-dark);
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+  font-weight: 600;
+}
+
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.chip-btn {
+  background-color: var(--surface-bone);
+  border: 1px solid var(--green-mid);
+  color: var(--green-dark);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-btn:hover {
+  background-color: var(--yellow-pastel);
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--border-bone);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   BOTONES Y FORMULARIOS
+========================================================= */
+.btn {
+  padding: 0.75rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn-primary {
+  background-color: var(--green-dark);
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: var(--border-bone);
+  color: var(--text-main);
+}
+
+.btn-accent {
+  background-color: var(--yellow-accent);
+  color: var(--yellow-dark);
+  border: 1px solid #D9B73C;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--green-dark);
+  text-decoration: underline;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+/* =========================================================
+   MODALES (LOGIN, TUTORIAL, PEDIDO, FOLLETO, SOPORTE)
+========================================================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(34, 38, 34, 0.72);
+  display: none;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.overlay.active {
+  display: grid;
+}
+
+.modal-card {
+  background-color: var(--bg-bone);
+  border: 3px solid var(--green-pastel);
+  border-radius: 18px;
+  max-width: 500px;
+  width: 100%;
+  padding: 1.75rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.brand-badge {
+  display: inline-block;
+  background-color: var(--green-pastel);
+  color: var(--green-dark);
+  font-weight: 800;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 2px solid var(--border-bone);
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: var(--surface-bone);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.budget-estimate {
+  background-color: var(--yellow-pastel);
+  color: var(--yellow-dark);
+  padding: 0.75rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Tutorial */
+.tutorial-card {
+  text-align: center;
+}
+
+.tut-step-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  background-color: var(--green-pastel);
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+}
+
+.tut-illustration {
+  font-size: 3.5rem;
+  margin: 0.5rem 0;
+}
+
+.tut-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.tut-actions .btn {
+  flex: 1;
+}
+
+/* Folleto de feria */
+.flyer-card {
+  border-color: var(--yellow-accent);
+  background-color: #FFFDF7;
+}
+
+.flyer-banner {
+  background-color: var(--yellow-pastel);
+  border: 2px dashed var(--yellow-dark);
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.support-list {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERCADO VIDO | Tu Mercado Cercano e Inteligente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       1. PANTALLA DE INICIO DE SESIÓN OBLIGATORIA (LOGIN)
+  ========================================================== -->
+  <div id="login-overlay" class="overlay active" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-card login-card">
+      <div class="brand-badge">🌿 MERCADO VIDO</div>
+      <h1 id="login-title">Bienvenido a tu mercado</h1>
+      <p class="subtitle">Inicia sesión para ver puestos abiertos, hacer pedidos anticipados y recibir recordatorios.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="user-name">¿Cómo te llamas?</label>
+          <input type="text" id="user-name" placeholder="Ej. María" value="María" required />
+        </div>
+
+        <div class="form-group">
+          <label for="user-profile">Elige tu perfil para adaptar la pantalla:</label>
+          <select id="user-profile" required>
+            <option value="joven">Joven trabajador (Compras rápidas al salir)</option>
+            <option value="familia">Padre / Madre de familia (Compras + Ferias)</option>
+            <option value="mayor">Adulto mayor (Letra grande y guía asistida)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="user-phone">Teléfono o Correo (para avisos de pedido):</label>
+          <input type="text" id="user-phone" placeholder="Ej. 987 654 321" value="987 654 321" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Ingresar al Mercado</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. PANTALLA DE TUTORIAL INTERACTIVO (ONBOARDING)
+  ========================================================== -->
+  <div id="tutorial-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+    <div class="modal-card tutorial-card">
+      <div class="tut-step-indicator" id="tut-indicator">Paso 1 de 3</div>
+      <div class="tut-illustration" id="tut-icon" aria-hidden="true">🗺️</div>
+      <h2 id="tut-title">Explora puestos y horarios</h2>
+      <p id="tut-desc">Consulta qué tiendas están abiertas antes de salir de casa o del trabajo y revisa sus productos frescos.</p>
+      
+      <div class="tut-actions">
+        <button type="button" id="tut-prev" class="btn btn-secondary" disabled>Anterior</button>
+        <button type="button" id="tut-next" class="btn btn-primary">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. CABECERA PRINCIPAL (HEADER)
+  ========================================================== -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon" aria-hidden="true">🥬</span>
+        <span class="logo-text">MERCADO VIDO</span>
+      </div>
+
+      <!-- Notificación / Recordatorio rápido -->
+      <div id="notification-banner" class="notif-pill" role="status">
+        🔔 <span id="notif-text">Feria Orgánica este sábado a las 9:00 AM</span>
+      </div>
+
+      <!-- Dos logos a la derecha: Sesión y Soporte Técnico -->
+      <div class="header-actions">
+        <button id="btn-session-info" class="icon-btn" title="Perfil y Cerrar Sesión" aria-label="Perfil de usuario">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+          </svg>
+          <span id="header-username">María</span>
+        </button>
+
+        <button id="btn-support" class="icon-btn support-btn" title="Soporte Técnico y Ayuda" aria-label="Soporte Técnico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          <span>Soporte</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       4. CONTENIDO PRINCIPAL
+  ========================================================== -->
+  <main class="container">
+
+    <!-- CUADRO DE NAVEGACIÓN PRINCIPAL (Locales, Horarios, Temporada, Recetas, Ferias, Info) -->
+    <nav class="category-box" aria-label="Secciones del mercado">
+      <button class="tab-btn active" data-tab="locales">🏪 Locales y Horarios</button>
+      <button class="tab-btn" data-tab="temporada">🍎 Productos de Temporada</button>
+      <button class="tab-btn" data-tab="recetas">🍲 Recetas Fáciles</button>
+      <button class="tab-btn" data-tab="ferias">🎪 Ferias y Folletos</button>
+      <button class="tab-btn" data-tab="detalles">ℹ️ Normas y Facilidades</button>
+    </nav>
+
+    <!-- SECCIÓN DINÁMICA DE CONTENIDO SEGÚN PESTAÑA -->
+    <section id="tab-content-area" class="content-panel" aria-live="polite">
+      <!-- Se llena dinámicamente con JS -->
+    </section>
+
+    <!-- =========================================================
+         5. SECCIÓN DE INTELIGENCIA ARTIFICIAL + MAPA + CHATBOT
+    ========================================================== -->
+    <section class="ai-hub" aria-labelledby="ai-heading">
+      <div class="ai-greeting-banner">
+        <div class="ai-avatar" aria-hidden="true">🤖</div>
+        <div>
+          <h2 id="ai-heading">Asistente Inteligente Vido</h2>
+          <p id="ai-dynamic-message" class="ai-message">
+            Hola María, estos son los locales que se encuentran abiertos en este momento y sugerencias según tus visitas.
+          </p>
+        </div>
+        <button id="btn-open-order" class="btn btn-accent">🛒 Hacer Pedido Anticipado</button>
+      </div>
+
+      <div class="ai-grid">
+        <!-- SIMULACIÓN DE MAPA INTERACTIVO CON PUNTOS DE LOCALES -->
+        <div class="map-card">
+          <div class="card-header">
+            <h3>📍 Mapa en Vivo del Mercado</h3>
+            <span class="badge-live">● Actualizado ahora</span>
+          </div>
+          <p class="helper-text">Toca un punto en el mapa para ver disponibilidad, distancia y hacer pedido.</p>
+          
+          <div class="interactive-map" id="mercado-map" role="region" aria-label="Mapa interactivo de puestos">
+            <!-- Pasillos decorativos SVG -->
+            <svg class="map-bg" viewBox="0 0 400 260" preserveAspectRatio="none">
+              <rect x="10" y="10" width="380" height="240" rx="12" fill="#f4f7f2" stroke="#b7d8b5" stroke-width="2"/>
+              <path d="M 130 10 L 130 250 M 270 10 L 270 250 M 10 130 L 390 130" stroke="#dcead9" stroke-width="18"/>
+              <text x="200" y="242" font-size="11" fill="#5c725b" text-anchor="middle">🚪 Entrada Principal (Rampa Accesible)</text>
+            </svg>
+
+            <!-- Puntos interactivos de locales (inyectados por JS) -->
+            <div id="map-pins-container"></div>
+          </div>
+
+          <!-- Tarjeta de detalle rápido del puesto seleccionado en el mapa -->
+          <div id="map-selected-detail" class="map-detail-box">
+            <strong>Selecciona un puesto en el mapa</strong> para ver su horario, pasarela de pago y disponibilidad.
+          </div>
+        </div>
+
+        <!-- CHATBOT INTERACTIVO DE GUÍA Y CONSULTA -->
+        <div class="chatbot-card">
+          <div class="card-header">
+            <h3>💬 Guía Rápida Vido</h3>
+            <span class="response-time">Respuesta inmediata</span>
+          </div>
+
+          <div id="chat-messages" class="chat-window" aria-live="polite">
+            <!-- Mensajes iniciales inyectados por JS -->
+          </div>
+
+          <!-- Botones rápidos de lenguaje ubicuo (para adultos mayores y uso rápido) -->
+          <div class="quick-replies" id="quick-replies">
+            <button type="button" class="chip-btn" data-intent="comprar">🛒 Quiero comprar algo</button>
+            <button type="button" class="chip-btn" data-intent="abiertos">🕒 ¿Qué está abierto?</button>
+            <button type="button" class="chip-btn" data-intent="ferias">🎪 Próximas ferias</button>
+            <button type="button" class="chip-btn" data-intent="ayuda">❓ ¿Cómo hacer un pedido?</button>
+          </div>
+
+          <form id="chat-form" class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escribe qué deseas buscar o comprar..." aria-label="Mensaje para el asistente" required />
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       6. MODAL: FORMULARIO DE PEDIDO ANTICIPADO (SOLICITUD DE COMPRA)
+  ========================================================== -->
+  <div id="order-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="order-title">🛒 Pedido Anticipado / Reserva</h2>
+        <button type="button" class="close-btn" data-close="order-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="order-form">
+        <div class="form-group">
+          <label for="order-store">Selecciona el Puesto / Local:</label>
+          <select id="order-store" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="order-items">¿Qué productos deseas reservar?</label>
+          <textarea id="order-items" rows="3" placeholder="Ej. 1 kg de tomates, 1/2 kg de palta fuerte, 1 pollo entero..." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="order-time">Hora de recojo:</label>
+            <input type="time" id="order-time" value="18:30" required />
+          </div>
+          <div class="form-group">
+            <label for="order-payment">Método de pago:</label>
+            <select id="order-payment">
+              <option value="Yape / Plin">Yape / Plin (Sin contacto)</option>
+              <option value="Tarjeta">Tarjeta Débito / Crédito</option>
+              <option value="Efectivo">Efectivo al recoger</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="budget-estimate">
+          Presupuesto estimado: <strong id="order-budget">S/ 25.00</strong> (Confirmado por el casero en 2 min)
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirmar Pedido Anticipado</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. MODAL: FOLLETO INTERACTIVO DE FERIAS Y TALLERES
+  ========================================================== -->
+  <div id="flyer-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="flyer-title">
+    <div class="modal-card flyer-card">
+      <div class="modal-header">
+        <h2 id="flyer-title">📄 Folleto del Evento</h2>
+        <button type="button" class="close-btn" data-close="flyer-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="flyer-body" class="flyer-content">
+        <!-- Se llena dinámicamente -->
+      </div>
+      <div class="flyer-footer">
+        <button type="button" id="btn-remind-event" class="btn btn-accent btn-block">🔔 Activar Recordatorio en mi Pantalla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8. MODAL: SOPORTE TÉCNICO / AYUDA HUMANA
+  ========================================================== -->
+  <div id="support-modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="support-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="support-title">🎧 Soporte Técnico y Ayuda</h2>
+        <button type="button" class="close-btn" data-close="support-modal" aria-label="Cerrar">&times;</button>
+      </div>
+      <p>¿Tienes problemas para hacer tu pedido o leer la pantalla? Estamos para ayudarte:</p>
+      <ul class="support-list">
+        <li>📞 <strong>Línea directa asistida:</strong> (01) 555-0192 (Atención por voz)</li>
+        <li>💬 <strong>Módulo de ayuda en el mercado:</strong> Puerta Principal, junto a informes.</li>
+        <li>🎓 <strong>Ver tutorial de nuevo:</strong> <button type="button" id="btn-restart-tutorial" class="btn-link">Abrir guía paso a paso</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
